@@ -1,0 +1,1443 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a31324">
+<meta name="description" content="Ruleta Navideña Pozito Regalón 2026">
+<title>🎄 Ruleta Pozito Regalón 2026</title>
+<link rel="icon" type="image/jpeg" href="images.jpg">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    color: white;
+    background:
+        radial-gradient(circle at 50% 0%, #438b4c, transparent 40%),
+        radial-gradient(circle at 0% 100%, #a31324, transparent 40%),
+        radial-gradient(circle at 100% 100%, #b8860b, transparent 35%),
+        linear-gradient(135deg, #071f17, #123d27 50%, #081b14);
+}
+
+/* ESCENA */
+
+.scene {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.scene::before {
+    content: "❄️ 🎄 ✨ 🎁 ⭐ 🎅 🎁 ✨ 🎄 ❄️";
+    position: absolute;
+    top: 8px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 25px;
+    letter-spacing: 5px;
+    opacity: .55;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.scene::after {
+    content: "🎁 ⭐ ❄️ 🎄 ✨ 🎄 ❄️ ⭐ 🎁";
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 24px;
+    letter-spacing: 5px;
+    opacity: .35;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* NIEVE */
+
+.nieve {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.copo {
+    position: absolute;
+    top: -30px;
+    color: white;
+    opacity: .75;
+    animation: caer linear infinite;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* TITULO */
+
+.titulo {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    text-align: center;
+    width: 95%;
+}
+
+.titulo h1 {
+    margin: 0;
+    color: #ffe6a0;
+    font-size: clamp(22px, 4vw, 42px);
+    font-weight: 900;
+    text-shadow:
+        0 0 10px #ffcf54,
+        0 0 25px #ff9f1c,
+        0 4px 10px #000;
+}
+
+.titulo p {
+    margin: 7px 0 0;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 0 2px 5px #000;
+}
+
+/* BOLILLAS */
+
+.ball {
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 9px;
+    color: #18251a;
+    font-weight: 900;
+    user-select: none;
+    overflow: hidden;
+    border: 4px solid #fff3c4;
+    box-shadow:
+        inset 0 0 18px white,
+        inset -10px -12px 20px #0004,
+        0 7px 20px #0009,
+        0 0 15px #ffffff55;
+    z-index: 5;
+    will-change: left, top;
+}
+
+.ball .nombre {
+    font-size: 13px;
+    line-height: 1.1;
+    max-width: 100px;
+    overflow-wrap: anywhere;
+}
+
+.ball .puntos {
+    margin-top: 5px;
+    padding: 3px 8px;
+    border-radius: 10px;
+    background: #0002;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+/* GANADOR */
+
+.win {
+    transform: scale(1.8)!important;
+    z-index: 999!important;
+    border-color: white;
+    box-shadow:
+        0 0 25px white,
+        0 0 60px #ffd700,
+        0 0 120px #ff9800,
+        inset 0 0 25px white!important;
+    animation: ganadorBrillo .5s infinite alternate;
+}
+
+@keyframes ganadorBrillo {
+    from { filter: brightness(1); }
+    to { filter: brightness(1.7); }
+}
+
+/* TEXTO GANADOR */
+
+#ganador {
+    position: absolute;
+    top: 105px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    color: #ffe6a0;
+    font-size: 25px;
+    font-weight: 900;
+    text-align: center;
+    width: 95%;
+    text-shadow: 0 0 12px #ffd700, 0 3px 8px #000;
+}
+
+/* INFORMACION */
+
+.infoRuleta {
+    position: absolute;
+    top: 150px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    padding: 9px 18px;
+    border-radius: 20px;
+    background: #071b12dd;
+    border: 1px solid #f8d878;
+    color: #fff4c4;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    backdrop-filter: blur(5px);
+    white-space: nowrap;
+}
+
+/* CONTROLES */
+
+.controls {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 95%;
+    z-index: 2000;
+}
+
+button {
+    border: 2px solid #ffffff55;
+    border-radius: 14px;
+    padding: 12px 18px;
+    color: white;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 6px 18px #0008;
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.04);
+    filter: brightness(1.15);
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+#start {
+    background: linear-gradient(135deg, #08752e, #20b85a);
+}
+
+#stop {
+    background: linear-gradient(135deg, #941321, #ef4444);
+}
+
+#conteo {
+    background: linear-gradient(135deg, #a66b08, #e9b52f);
+    color: #251800;
+}
+
+#detenerConteo {
+    background: linear-gradient(135deg, #145c39, #269b62);
+}
+
+#historial {
+    background: linear-gradient(135deg, #7d1725, #c52c3e);
+}
+
+#recargar {
+    background: linear-gradient(135deg, #164e36, #347c4b);
+}
+
+/* MODAL GANADOR */
+
+.modal {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    width: 390px;
+    max-width: 92vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 32px;
+    border: 4px solid #d8ad43;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #fffdf2, #f8e8c3);
+    color: #222;
+    text-align: center;
+    z-index: 5000;
+    box-shadow: 0 0 30px #ffd700, 0 0 80px #438b4c, 0 25px 70px #000b;
+}
+
+.modal h1 {
+    margin: 0;
+    color: #a31324;
+    font-size: 30px;
+}
+
+.modal h2 {
+    margin: 20px 0 10px;
+    color: #176b3a;
+    font-size: 30px;
+    overflow-wrap: anywhere;
+}
+
+.puntosGanador {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 20px;
+    background: #fff0b9;
+    color: #8b5a00;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.cerrar {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    cursor: pointer;
+    font-size: 22px;
+}
+
+#mensajeConteo {
+    margin-top: 20px;
+    color: #176b3a;
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.5;
+}
+
+.numero {
+    margin: 15px;
+    color: #b21f2d;
+    font-size: 65px;
+    font-weight: 900;
+    text-shadow: 0 4px 10px #0003;
+}
+
+/* HISTORIAL */
+
+.historialModal {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    width: 520px;
+    max-width: 92vw;
+    max-height: 82vh;
+    overflow: hidden;
+    padding: 30px;
+    border: 3px solid #d8ad43;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #fffdf2, #f8e8c3);
+    color: #222;
+    z-index: 6000;
+    box-shadow: 0 0 45px #438b4c, 0 25px 70px #000b;
+}
+
+.historialModal h1 {
+    margin: 0 0 20px;
+    text-align: center;
+    color: #a31324;
+    font-size: 23px;
+}
+
+.listaHistorial {
+    max-height: 55vh;
+    overflow-y: auto;
+}
+
+.itemHistorial {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 4px 12px #0002;
+}
+
+.numeroGanador {
+    color: #a31324;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.nombreGanador {
+    color: #176b3a;
+    text-align: right;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+.nombreGanador small {
+    display: block;
+    margin-top: 4px;
+    color: #777;
+    font-weight: normal;
+}
+
+.sinGanadores {
+    padding: 30px;
+    text-align: center;
+    color: #777;
+    font-weight: bold;
+}
+
+.cerrarHistorial {
+    display: block;
+    margin: 20px auto 0;
+    background: linear-gradient(135deg, #941321, #dc2626);
+}
+
+/* SIN PARTICIPANTES */
+
+.sinParticipantes {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    width: 90%;
+    max-width: 600px;
+    padding: 35px;
+    border-radius: 25px;
+    background: #071b12ed;
+    border: 2px solid #ffe082;
+    text-align: center;
+    z-index: 100;
+}
+
+.sinParticipantes h2 {
+    color: #ffe082;
+    margin: 0 0 15px;
+}
+
+.sinParticipantes p {
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px) {
+    .ball {
+        width: 82px;
+        height: 82px;
+        border-width: 3px;
+    }
+
+    .ball .nombre {
+        font-size: 9px;
+        max-width: 72px;
+    }
+
+    .ball .puntos {
+        font-size: 8px;
+        padding: 2px 4px;
+    }
+
+    .titulo {
+        top: 12px;
+    }
+
+    .titulo h1 {
+        font-size: 21px;
+    }
+
+    .titulo p {
+        font-size: 10px;
+    }
+
+    #ganador {
+        top: 85px;
+        font-size: 17px;
+    }
+
+    .infoRuleta {
+        top: 125px;
+        font-size: 10px;
+        padding: 7px 12px;
+    }
+
+    .controls {
+        bottom: 12px;
+        gap: 7px;
+    }
+
+    .controls button {
+        padding: 9px 10px;
+        font-size: 11px;
+    }
+
+    .modal {
+        padding: 25px 20px;
+    }
+
+    .itemHistorial {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nombreGanador {
+        text-align: center;
+    }
+}
+
+@media(max-height:600px) {
+    .titulo {
+        top: 5px;
+    }
+
+    .titulo h1 {
+        font-size: 22px;
+    }
+
+    .titulo p {
+        margin-top: 2px;
+    }
+
+    #ganador {
+        top: 65px;
+    }
+
+    .infoRuleta {
+        top: 105px;
+    }
+
+    .controls {
+        bottom: 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene" id="scene">
+
+    <div class="nieve" id="nieve"></div>
+
+    <div class="titulo">
+        <h1>🎄 RULETA POZITO REGALÓN 2026 🎄</h1>
+        <p>🎁 PUESTOS 11 EN ADELANTE • MÍNIMO 20 PUNTOS 🎁</p>
+    </div>
+
+    <div id="ganador"></div>
+    <div class="infoRuleta" id="infoRuleta"></div>
+
+</div>
+
+<!-- CONTROLES -->
+
+<div class="controls">
+
+    <button id="start" onclick="iniciar()">🎡 GIRAR</button>
+    <button id="stop" onclick="detener()">🛑 DETENER</button>
+    <button id="conteo" onclick="iniciarConteo()">⏳ CONTEO</button>
+    <button id="detenerConteo" onclick="pararConteo()">✋ DETENER CONTEO</button>
+    <button id="historial" onclick="mostrarHistorial()">📜 HISTORIAL</button>
+    <button id="recargar" onclick="recargarParticipantes()">🔄 ACTUALIZAR</button>
+
+</div>
+
+<!-- MODAL GANADOR -->
+
+<div class="modal" id="modal">
+
+    <div class="cerrar" onclick="cerrarModal()">❌</div>
+
+    <h1>🎉 ¡GANADOR! 🎉</h1>
+
+    <h2 id="nombreGanador"></h2>
+
+    <div class="puntosGanador" id="puntosGanador"></div>
+
+    <div id="mensajeConteo"></div>
+    <div class="numero" id="numero"></div>
+
+</div>
+
+<!-- HISTORIAL -->
+
+<div class="historialModal" id="historialModal">
+
+    <div class="cerrar" onclick="cerrarHistorial()">❌</div>
+
+    <h1>🎄🏆 HISTORIAL DE GANADORES 🎄</h1>
+
+    <div class="listaHistorial" id="listaHistorial"></div>
+
+    <button class="cerrarHistorial" onclick="cerrarHistorial()">
+        Cerrar
+    </button>
+
+</div>
+
+<script>
+
+/* =========================================
+   CLAVES V2 COMPARTIDAS
+========================================= */
+
+const KEY_JUGADORES = "POZITO_REGALON_2026_JUGADORES_V2";
+const KEY_RESUMEN = "POZITO_REGALON_2026_RESUMEN_V2";
+const KEY_RULETA = "POZITO_REGALON_2026_RULETA_V2";
+const KEY_HISTORIAL = "POZITO_REGALON_2026_HISTORIAL_V2";
+
+/* =========================================
+   VARIABLES
+========================================= */
+
+let todos = [];
+let jugadores = [];
+let historial = [];
+
+let balls = [];
+let animacion = null;
+let girando = false;
+
+let ganadorActual = null;
+let ganadorJugador = null;
+
+let tiempoConteo = null;
+let ultimoTiempo = 0;
+
+/* =========================================
+   NORMALIZAR NOMBRES
+========================================= */
+
+function normalizarNombre(nombre) {
+    return String(nombre || "")
+        .trim()
+        .toLocaleLowerCase("es-PE")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, " ");
+}
+
+/* =========================================
+   CARGAR HISTORIAL
+========================================= */
+
+function cargarHistorial() {
+    try {
+        const datos = JSON.parse(
+            localStorage.getItem(KEY_HISTORIAL)
+        );
+
+        historial = Array.isArray(datos) ? datos : [];
+    } catch (error) {
+        historial = [];
+    }
+}
+
+/* =========================================
+   CALCULAR TOTAL DE PUNTOS
+========================================= */
+
+function calcularTotal(jugador) {
+
+    if (!jugador || !jugador.puntos ||
+        typeof jugador.puntos !== "object") {
+        return 0;
+    }
+
+    return Object.values(jugador.puntos).reduce(
+        (total, puntos) => {
+            const valor = Number(puntos);
+
+            return total + (
+                Number.isFinite(valor) && valor > 0
+                    ? valor
+                    : 0
+            );
+        },
+        0
+    );
+}
+
+/* =========================================
+   CARGAR PARTICIPANTES
+========================================= */
+
+function cargarDatos() {
+
+    try {
+        const datos = JSON.parse(
+            localStorage.getItem(KEY_JUGADORES)
+        );
+
+        todos = Array.isArray(datos) ? datos : [];
+
+    } catch (error) {
+        todos = [];
+    }
+
+    todos = todos
+        .filter(jugador =>
+            jugador &&
+            typeof jugador.nombre === "string"
+        )
+        .map(jugador => ({
+            ...jugador,
+            puntos:
+                jugador.puntos &&
+                typeof jugador.puntos === "object" &&
+                !Array.isArray(jugador.puntos)
+                    ? jugador.puntos
+                    : {},
+            total: calcularTotal(jugador)
+        }));
+
+    /* ORDENAR EL RANKING COMPLETO */
+
+    todos.sort((a, b) => b.total - a.total);
+
+    /*
+       PRIMERO SE EXCLUYEN LOS 10 PRIMEROS.
+       DESPUÉS SE FILTRAN LOS QUE TIENEN
+       MENOS DE 20 PUNTOS.
+    */
+
+    const puestosElegibles = todos.slice(10).filter(
+        jugador => jugador.total >= 20
+    );
+
+    /*
+       NO PERMITIR QUE UN GANADOR ANTERIOR
+       VUELVA A PARTICIPAR.
+    */
+
+    const ganadoresAnteriores = new Set(
+        historial.map(g =>
+            normalizarNombre(g.nombre)
+        )
+    );
+
+    jugadores = puestosElegibles.filter(
+        jugador =>
+            !ganadoresAnteriores.has(
+                normalizarNombre(jugador.nombre)
+            )
+    );
+
+    /* GUARDAR DISPONIBLES */
+
+    localStorage.setItem(
+        KEY_RULETA,
+        JSON.stringify(jugadores)
+    );
+
+    actualizarInfo();
+}
+
+/* =========================================
+   INFORMACIÓN
+========================================= */
+
+function actualizarInfo() {
+
+    const info = document.getElementById("infoRuleta");
+
+    if (!info) return;
+
+    info.textContent = jugadores.length === 0
+        ? "🎁 No hay participantes disponibles"
+        : "🎄 " + jugadores.length +
+          " participantes • 20 puntos mínimo";
+}
+
+/* =========================================
+   COLORES NAVIDEÑOS
+========================================= */
+
+const colores = [
+    "#e8c45a",
+    "#e64b50",
+    "#56b66b",
+    "#f2e7c4",
+    "#cf9b36",
+    "#d94b65",
+    "#8acb83",
+    "#f7d56d",
+    "#d7e9d0",
+    "#bd3542",
+    "#a5d6a7",
+    "#e8b34d"
+];
+
+/* =========================================
+   ELEMENTOS
+========================================= */
+
+const scene = document.getElementById("scene");
+
+/* =========================================
+   NIEVE ANIMADA
+========================================= */
+
+function crearNieve() {
+
+    const caja = document.getElementById("nieve");
+    caja.innerHTML = "";
+
+    for (let i = 0; i < 35; i++) {
+
+        const copo = document.createElement("div");
+
+        copo.className = "copo";
+        copo.textContent = Math.random() > .5 ? "❄" : "✦";
+
+        copo.style.left = Math.random() * 100 + "%";
+        copo.style.fontSize = (8 + Math.random() * 16) + "px";
+        copo.style.animationDuration = (5 + Math.random() * 10) + "s";
+        copo.style.animationDelay = (Math.random() * 8) + "s";
+
+        caja.appendChild(copo);
+    }
+}
+
+/* =========================================
+   ESCAPAR HTML
+========================================= */
+
+function escaparHTML(texto) {
+    return String(texto)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+/* =========================================
+   MENSAJE SIN PARTICIPANTES
+========================================= */
+
+function mostrarSinParticipantes() {
+
+    const viejo = document.querySelector(".sinParticipantes");
+    if (viejo) viejo.remove();
+
+    const mensaje = document.createElement("div");
+
+    mensaje.className = "sinParticipantes";
+
+    mensaje.innerHTML = `
+        <h2>🎄🎁 NO HAY PARTICIPANTES</h2>
+        <p>
+            Para ingresar a esta ruleta deben cumplirse
+            estas condiciones:
+            <br><br>
+            🏆 Estar desde el puesto <strong>11 en adelante</strong>.
+            <br>
+            ⭐ Tener <strong>20 puntos o más</strong>.
+            <br>
+            🚫 No haber ganado anteriormente.
+            <br><br>
+            ¡Sigue acumulando puntos!
+        </p>
+    `;
+
+    scene.appendChild(mensaje);
+}
+
+/* =========================================
+   CREAR BOLILLAS
+========================================= */
+
+function crear() {
+
+    if (girando) {
+        girando = false;
+        cancelAnimationFrame(animacion);
+    }
+
+    balls.forEach(bola => bola.remove());
+    balls = [];
+
+    if (jugadores.length === 0) {
+        mostrarSinParticipantes();
+        actualizarInfo();
+        return;
+    }
+
+    const viejo = document.querySelector(".sinParticipantes");
+    if (viejo) viejo.remove();
+
+    const ancho = scene.clientWidth;
+    const alto = scene.clientHeight;
+
+    const tamano = ancho <= 700 ? 82 : 115;
+
+    const zonaSuperior = ancho <= 700 ? 165 : 190;
+    const zonaInferior = alto - (ancho <= 700 ? 105 : 115);
+
+    jugadores.forEach((j, i) => {
+
+        const div = document.createElement("div");
+
+        div.className = "ball";
+
+        div.innerHTML = `
+            <div class="nombre">${escaparHTML(j.nombre)}</div>
+            <div class="puntos">⭐ ${j.total} pts</div>
+        `;
+
+        div.dataset.nombre = j.nombre;
+        div.dataset.puntos = j.total;
+
+        const color = colores[i % colores.length];
+
+        div.style.background = `
+            radial-gradient(circle at 30% 25%, #ffffff, ${color})
+        `;
+
+        div.x = Math.random() * Math.max(1, ancho - tamano);
+        div.y = zonaSuperior +
+            Math.random() * Math.max(1, zonaInferior - zonaSuperior - tamano);
+
+        /* VELOCIDAD ALTA */
+
+        div.vx = (Math.random() < .5 ? -1 : 1) *
+            (7 + Math.random() * 7);
+
+        div.vy = (Math.random() < .5 ? -1 : 1) *
+            (7 + Math.random() * 7);
+
+        div.style.left = div.x + "px";
+        div.style.top = div.y + "px";
+
+        scene.appendChild(div);
+        balls.push(div);
+    });
+
+    actualizarInfo();
+}
+
+/* =========================================
+   MOVIMIENTO Y CHOQUES ENTRE BOLILLAS
+========================================= */
+
+function mover(timestamp = 0) {
+
+    if (!girando) return;
+
+    const ancho = scene.clientWidth;
+    const alto = scene.clientHeight;
+
+    const tamano = ancho <= 700 ? 82 : 115;
+
+    const zonaSuperior = ancho <= 700 ? 165 : 190;
+    const zonaInferior = alto - (ancho <= 700 ? 105 : 115);
+
+    /* AJUSTAR MOVIMIENTO SEGÚN FPS */
+
+    const delta = ultimoTiempo
+        ? Math.min((timestamp - ultimoTiempo) / 16.67, 2)
+        : 1;
+
+    ultimoTiempo = timestamp;
+
+    balls.forEach(bola => {
+
+        bola.x += bola.vx * delta;
+        bola.y += bola.vy * delta;
+
+        /* REBOTE EN PAREDES */
+
+        if (bola.x <= 0) {
+            bola.x = 0;
+            bola.vx = Math.abs(bola.vx);
+        }
+
+        if (bola.x >= ancho - tamano) {
+            bola.x = ancho - tamano;
+            bola.vx = -Math.abs(bola.vx);
+        }
+
+        if (bola.y <= zonaSuperior) {
+            bola.y = zonaSuperior;
+            bola.vy = Math.abs(bola.vy);
+        }
+
+        if (bola.y >= zonaInferior - tamano) {
+            bola.y = zonaInferior - tamano;
+            bola.vy = -Math.abs(bola.vy);
+        }
+    });
+
+    /* CHOQUES ENTRE BOLILLAS */
+
+    for (let i = 0; i < balls.length; i++) {
+
+        for (let j = i + 1; j < balls.length; j++) {
+
+            const a = balls[i];
+            const b = balls[j];
+
+            const ax = a.x + tamano / 2;
+            const ay = a.y + tamano / 2;
+
+            const bx = b.x + tamano / 2;
+            const by = b.y + tamano / 2;
+
+            const dx = bx - ax;
+            const dy = by - ay;
+
+            const distancia = Math.sqrt(dx * dx + dy * dy);
+
+            const distanciaMinima = tamano * .88;
+
+            if (distancia > 0 && distancia < distanciaMinima) {
+
+                const nx = dx / distancia;
+                const ny = dy / distancia;
+
+                const separacion = (distanciaMinima - distancia) / 2;
+
+                a.x -= nx * separacion;
+                a.y -= ny * separacion;
+
+                b.x += nx * separacion;
+                b.y += ny * separacion;
+
+                /* INTERCAMBIAR VELOCIDADES */
+
+                const velocidadAX = a.vx;
+                const velocidadAY = a.vy;
+
+                a.vx = b.vx;
+                a.vy = b.vy;
+
+                b.vx = velocidadAX;
+                b.vy = velocidadAY;
+
+                /* PEQUEÑO IMPULSO */
+
+                a.vx *= 1.04;
+                a.vy *= 1.04;
+                b.vx *= 1.04;
+                b.vy *= 1.04;
+
+                /* CONTROLAR VELOCIDAD MÁXIMA */
+
+                limitarVelocidad(a);
+                limitarVelocidad(b);
+            }
+        }
+    }
+
+    balls.forEach(bola => {
+        bola.style.left = bola.x + "px";
+        bola.style.top = bola.y + "px";
+    });
+
+    animacion = requestAnimationFrame(mover);
+}
+
+/* =========================================
+   CONTROL DE VELOCIDAD
+========================================= */
+
+function limitarVelocidad(bola) {
+
+    const maximo = 17;
+
+    bola.vx = Math.max(-maximo, Math.min(maximo, bola.vx));
+    bola.vy = Math.max(-maximo, Math.min(maximo, bola.vy));
+
+    if (Math.abs(bola.vx) < 4) {
+        bola.vx = bola.vx < 0 ? -4 : 4;
+    }
+
+    if (Math.abs(bola.vy) < 4) {
+        bola.vy = bola.vy < 0 ? -4 : 4;
+    }
+}
+
+/* =========================================
+   INICIAR RULETA
+========================================= */
+
+function iniciar() {
+
+    if (girando) return;
+
+    if (balls.length === 0) {
+        alert("❌ No hay participantes disponibles.");
+        return;
+    }
+
+    balls.forEach(bola => {
+        bola.classList.remove("win");
+        bola.style.opacity = "1";
+    });
+
+    ganadorActual = null;
+    ganadorJugador = null;
+
+    document.getElementById("modal").style.display = "none";
+
+    document.getElementById("ganador").textContent =
+        "🎄 ¡LAS BOLILLAS ESTÁN GIRANDO! 🎄";
+
+    ultimoTiempo = 0;
+    girando = true;
+
+    mover();
+}
+
+/* =========================================
+   DETENER Y ELEGIR GANADOR
+========================================= */
+
+function detener() {
+
+    if (!girando) return;
+
+    girando = false;
+    cancelAnimationFrame(animacion);
+
+    if (balls.length === 0) return;
+
+    const index = Math.floor(Math.random() * balls.length);
+    const ganador = balls[index];
+
+    ganadorActual = ganador.dataset.nombre;
+
+    const puntos = Number(ganador.dataset.puntos);
+
+    ganadorJugador = jugadores.find(
+        jugador =>
+            normalizarNombre(jugador.nombre) ===
+            normalizarNombre(ganadorActual)
+    );
+
+    /* OSCURECER LOS DEMÁS */
+
+    balls.forEach(bola => {
+        bola.style.opacity = ".15";
+        bola.classList.remove("win");
+    });
+
+    ganador.style.opacity = "1";
+    ganador.classList.add("win");
+
+    /* CENTRAR GANADOR */
+
+    const tamano = window.innerWidth <= 700 ? 82 : 115;
+
+    ganador.style.left =
+        (scene.clientWidth / 2 - tamano / 2) + "px";
+
+    ganador.style.top =
+        (scene.clientHeight / 2 - tamano / 2) + "px";
+
+    /* MOSTRAR GANADOR */
+
+    document.getElementById("ganador").textContent =
+        "🎉 GANADOR: " + ganadorActual +
+        " • ⭐ " + puntos + " PTS";
+
+    document.getElementById("nombreGanador").textContent =
+        ganadorActual;
+
+    document.getElementById("puntosGanador").textContent =
+        "⭐ " + puntos + " puntos";
+
+    document.getElementById("mensajeConteo").textContent = "";
+    document.getElementById("numero").textContent = "";
+
+    document.getElementById("modal").style.display = "block";
+
+    /* GUARDAR GANADOR */
+
+    historial.push({
+        numero: historial.length + 1,
+        nombre: ganadorActual,
+        puntos: puntos,
+        fecha: new Date().toLocaleString("es-PE")
+    });
+
+    localStorage.setItem(
+        KEY_HISTORIAL,
+        JSON.stringify(historial)
+    );
+
+    /* ELIMINAR GANADOR DE LA RULETA */
+
+    jugadores = jugadores.filter(
+        jugador =>
+            normalizarNombre(jugador.nombre) !==
+            normalizarNombre(ganadorActual)
+    );
+
+    localStorage.setItem(
+        KEY_RULETA,
+        JSON.stringify(jugadores)
+    );
+
+    actualizarInfo();
+}
+
+/* =========================================
+   CERRAR MODAL
+========================================= */
+
+function cerrarModal() {
+
+    document.getElementById("modal").style.display = "none";
+
+    clearInterval(tiempoConteo);
+
+    ganadorActual = null;
+    ganadorJugador = null;
+
+    /*
+       RECARGAR DESDE LA LISTA PRINCIPAL.
+       LOS GANADORES SE EXCLUYEN POR HISTORIAL.
+    */
+
+    cargarHistorial();
+    cargarDatos();
+    crear();
+
+    document.getElementById("ganador").textContent = "";
+}
+
+/* =========================================
+   INICIAR CONTEO
+========================================= */
+
+function iniciarConteo() {
+
+    if (!ganadorActual) {
+        alert("❌ Primero debe salir un ganador.");
+        return;
+    }
+
+    clearInterval(tiempoConteo);
+
+    document.getElementById("mensajeConteo").innerHTML =
+        "🎤 " + escaparHTML(ganadorActual) +
+        "<br><br>POR FAVOR PRESENTE<br>ESPERE 5 SEGUNDOS";
+
+    let espera = 5;
+
+    document.getElementById("numero").textContent = espera;
+
+    tiempoConteo = setInterval(() => {
+
+        espera--;
+
+        document.getElementById("numero").textContent = espera;
+
+        if (espera <= 0) {
+            clearInterval(tiempoConteo);
+            hacerCuenta();
+        }
+
+    }, 1000);
+}
+
+/* =========================================
+   CUENTA REGRESIVA
+========================================= */
+
+function hacerCuenta() {
+
+    let numero = 10;
+
+    document.getElementById("mensajeConteo").innerHTML =
+        "🎤 " + escaparHTML(ganadorActual) +
+        "<br>PREPÁRESE...";
+
+    document.getElementById("numero").textContent = numero;
+
+    tiempoConteo = setInterval(() => {
+
+        numero--;
+
+        document.getElementById("numero").textContent = numero;
+
+        if (numero <= 0) {
+
+            clearInterval(tiempoConteo);
+
+            document.getElementById("mensajeConteo").innerHTML =
+                "🎤 " + escaparHTML(ganadorActual) +
+                "<br>¿ESTARÁ PRESENTE?";
+
+            document.getElementById("numero").textContent = "";
+        }
+
+    }, 1500);
+}
+
+/* =========================================
+   DETENER CONTEO
+========================================= */
+
+function pararConteo() {
+
+    clearInterval(tiempoConteo);
+
+    if (!ganadorActual) return;
+
+    document.getElementById("mensajeConteo").innerHTML =
+        "✅ PRESENTADO:<br>" + escaparHTML(ganadorActual);
+
+    document.getElementById("numero").textContent = "";
+}
+
+/* =========================================
+   HISTORIAL
+========================================= */
+
+function mostrarHistorial() {
+
+    const caja = document.getElementById("listaHistorial");
+    caja.innerHTML = "";
+
+    if (historial.length === 0) {
+
+        caja.innerHTML = `
+            <div class="sinGanadores">
+                🎄 Todavía no hay ganadores.
+                <br><br>
+                ¡La ruleta espera a su primer ganador!
+            </div>
+        `;
+
+    } else {
+
+        historial.forEach(ganador => {
+
+            const div = document.createElement("div");
+            div.className = "itemHistorial";
+
+            const numero = document.createElement("div");
+            numero.className = "numeroGanador";
+
+            numero.textContent =
+                "🏆 GANADOR " + ganador.numero +
+                " • ⭐ " + (ganador.puntos ?? 0) + " pts";
+
+            const nombre = document.createElement("div");
+            nombre.className = "nombreGanador";
+
+            const nombreTexto = document.createElement("div");
+            nombreTexto.textContent = ganador.nombre;
+
+            const fecha = document.createElement("small");
+            fecha.textContent = ganador.fecha || "";
+
+            nombre.append(nombreTexto, fecha);
+            div.append(numero, nombre);
+
+            caja.appendChild(div);
+        });
+    }
+
+    document.getElementById("historialModal").style.display = "block";
+}
+
+/* =========================================
+   CERRAR HISTORIAL
+========================================= */
+
+function cerrarHistorial() {
+    document.getElementById("historialModal").style.display = "none";
+}
+
+/* =========================================
+   ACTUALIZAR PARTICIPANTES
+========================================= */
+
+function recargarParticipantes() {
+
+    if (girando) {
+        alert("🛑 Primero detén la ruleta.");
+        return;
+    }
+
+    cargarHistorial();
+    cargarDatos();
+    crear();
+
+    document.getElementById("ganador").textContent = "";
+
+    alert(
+        "🎄✅ PARTICIPANTES ACTUALIZADOS\n\n" +
+        "Se mantienen estas reglas:\n" +
+        "• Puestos 11 en adelante.\n" +
+        "• Mínimo 20 puntos.\n" +
+        "• Los ganadores anteriores no vuelven a entrar."
+    );
+}
+
+/* =========================================
+   CAMBIO DE TAMAÑO
+========================================= */
+
+window.addEventListener("resize", () => {
+
+    if (!girando) {
+        crear();
+    }
+
+});
+
+/* =========================================
+   INICIO DEL SISTEMA
+========================================= */
+
+cargarHistorial();
+cargarDatos();
+crear();
+crearNieve();
+
+</script>
+
+</body>
+</html>

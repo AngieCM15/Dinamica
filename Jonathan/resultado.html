@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a31325">
+<meta name="description" content="Ranking oficial del Pozo Navideño - Dinámica Jonathan 2026">
+<title>🎄 Dinámica Jonathan | Pozo Navideño 2026</title>
+<link rel="icon" type="image/jpeg" href="images.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --rojo: #a31325;
+    --rojo-oscuro: #690b19;
+    --verde: #08733d;
+    --verde-oscuro: #064b2b;
+    --dorado: #e9b83f;
+    --crema: #fff9e9;
+    --texto: #26352b;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px 20px;
+    color: var(--texto);
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 10% 10%, #e8b83f25, transparent 25%),
+        radial-gradient(circle at 90% 20%, #08733d20, transparent 25%),
+        linear-gradient(135deg, #f5fff7, #fff5f5, #fff9e9);
+}
+
+body::before {
+    content: "❄️ 🎄 ⭐ 🎁 ❄️ 🎅 🎁 ⭐ 🎄 ❄️";
+    display: block;
+    text-align: center;
+    font-size: 23px;
+    letter-spacing: 5px;
+    opacity: .65;
+    margin-bottom: 15px;
+}
+
+h1 {
+    text-align: center;
+    color: var(--rojo);
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    text-shadow: 0 4px 10px #a3132520;
+}
+
+.subtitulo {
+    text-align: center;
+    color: var(--verde);
+    font-size: 17px;
+    font-weight: 800;
+    margin: 8px 0 15px;
+}
+
+.periodo {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 35px;
+    padding: 10px 23px;
+    border-radius: 30px;
+    background: white;
+    color: var(--rojo);
+    border: 2px solid var(--dorado);
+    font-weight: 800;
+    text-align: center;
+    box-shadow: 0 5px 18px #00000010;
+}
+
+.estadisticas {
+    max-width: 1050px;
+    margin: 0 auto 35px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.estadistica {
+    padding: 20px;
+    text-align: center;
+    background: white;
+    border-radius: 18px;
+    border-bottom: 5px solid var(--rojo);
+    box-shadow: 0 8px 22px #00000012;
+}
+
+.estadistica:nth-child(2) {
+    border-bottom-color: var(--dorado);
+}
+
+.estadistica:nth-child(3) {
+    border-bottom-color: var(--verde);
+}
+
+.estadistica h2 {
+    font-size: 29px;
+    font-weight: 900;
+    color: var(--rojo);
+    overflow-wrap: anywhere;
+}
+
+.estadistica p {
+    font-size: 13px;
+    color: #68756b;
+    font-weight: 700;
+}
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    width: 100%;
+    max-width: 1450px;
+    margin: auto;
+}
+
+.tarjeta {
+    background: white;
+    padding: 13px;
+    border-radius: 20px;
+    cursor: pointer;
+    overflow: hidden;
+    border: 2px solid #d8b75c;
+    box-shadow: 0 12px 30px #00000012;
+    transition: .3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+    border-color: var(--rojo);
+    box-shadow: 0 18px 35px #00000020;
+}
+
+.tarjeta h2 {
+    text-align: center;
+    color: var(--verde-oscuro);
+    font-size: 17px;
+    font-weight: 900;
+    margin: 5px 0 12px;
+}
+
+.miniatura {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+}
+
+.sinResultados {
+    grid-column: 1 / -1;
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 40px 25px;
+    background: white;
+    border: 2px solid var(--dorado);
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px #00000012;
+}
+
+.sinResultados h2 {
+    color: var(--rojo);
+    margin-bottom: 12px;
+}
+
+.sinResultados p {
+    color: #68756b;
+    line-height: 1.8;
+}
+
+.visor {
+    position: fixed;
+    inset: 0;
+    background: #071b12eF;
+    backdrop-filter: blur(10px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 15px;
+}
+
+.visor.activo {
+    display: flex;
+}
+
+.visorCaja {
+    position: relative;
+    background: white;
+    padding: 15px;
+    border-radius: 20px;
+    max-width: 95vw;
+    max-height: 95vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#imagenGrande {
+    max-width: 88vw;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.cerrar {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: var(--rojo);
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.descargar {
+    margin-top: 13px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--verde), var(--verde-oscuro));
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* ÁREA DE GENERACIÓN DE IMÁGENES */
+#zonaImagenes {
+    position: fixed;
+    left: -20000px;
+    top: 0;
+    width: 1080px;
+    pointer-events: none;
+}
+
+/* PLANTILLA NAVIDEÑA */
+.paginaImagen {
+    width: 1080px;
+    height: 1350px;
+    padding: 42px 55px 45px;
+    position: relative;
+    overflow: hidden;
+    color: var(--texto);
+    background:
+        radial-gradient(circle at 5% 5%, #e9b83f30, transparent 23%),
+        radial-gradient(circle at 95% 10%, #08733d20, transparent 25%),
+        radial-gradient(circle at 5% 95%, #a3132518, transparent 25%),
+        linear-gradient(145deg, #fffdf4, #f4fff6 55%, #fff4f3);
+    display: flex;
+    flex-direction: column;
+}
+
+.paginaImagen::before {
+    content: "❄️  🎄  ⭐  🎁  ❄️  🎅  🎄  ⭐  🎁";
+    position: absolute;
+    top: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 27px;
+    letter-spacing: 5px;
+    opacity: .7;
+}
+
+.paginaImagen::after {
+    content: "🎁  ❄️  ⭐  🎄  🎅  ⭐  ❄️  🎁";
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 25px;
+    letter-spacing: 5px;
+    opacity: .55;
+}
+
+.tituloRanking {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: var(--rojo);
+    font-size: 48px;
+    line-height: 1.15;
+    font-weight: 900;
+    margin: 32px 0 20px;
+    text-shadow: 0 3px 8px #a3132515;
+}
+
+.tituloRanking .arbol {
+    display: block;
+    font-size: 65px;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.tituloRanking .nombrePozo {
+    display: block;
+    font-size: 35px;
+    color: var(--verde-oscuro);
+    margin-top: 7px;
+}
+
+.tituloRanking .etiquetaPagina {
+    display: inline-block;
+    margin-top: 13px;
+    padding: 8px 25px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #a31325, #d52c3e);
+    color: white;
+    border: 3px solid var(--dorado);
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.listaRanking {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: center;
+    gap: 10px;
+}
+
+.filaRanking {
+    min-height: 78px;
+    padding: 12px 20px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #ffffff, #f4fff5);
+    border: 2px solid #c9dfce;
+    box-shadow: 0 4px 12px #0000000c;
+    color: #24362a;
+}
+
+.filaRanking .informacion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+}
+
+.filaRanking .medalla {
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.filaRanking b {
+    min-width: 65px;
+    color: var(--verde-oscuro);
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.filaRanking .nombreJugador {
+    color: #26352b;
+    font-size: 24px;
+    font-weight: 800;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.filaRanking strong {
+    min-width: 150px;
+    padding: 9px 13px;
+    border-radius: 12px;
+    text-align: center;
+    color: #684700;
+    font-size: 21px;
+    font-weight: 900;
+    white-space: nowrap;
+    background: linear-gradient(135deg, #fff3b0, #f3d16c);
+    border: 2px solid #d3a52d;
+}
+
+/* PRIMEROS TRES PUESTOS */
+.filaRanking.oro {
+    background: linear-gradient(90deg, #fff4c1, #ffdf73);
+    border-color: #d5a321;
+}
+
+.filaRanking.plata {
+    background: linear-gradient(90deg, #f6f7fa, #dce2e9);
+    border-color: #aeb8ca;
+}
+
+.filaRanking.bronce {
+    background: linear-gradient(90deg, #ffe8d5, #eab88d);
+    border-color: #c98650;
+}
+
+/* DISEÑO ESPECIAL PARA PÁGINAS DE 20 PARTICIPANTES */
+.paginaImagen.compacta {
+    padding-top: 30px;
+    padding-bottom: 42px;
+}
+
+.paginaImagen.compacta .tituloRanking {
+    font-size: 38px;
+    margin: 25px 0 12px;
+}
+
+.paginaImagen.compacta .tituloRanking .arbol {
+    font-size: 45px;
+    margin-bottom: 3px;
+}
+
+.paginaImagen.compacta .tituloRanking .nombrePozo {
+    font-size: 29px;
+    margin-top: 3px;
+}
+
+.paginaImagen.compacta .tituloRanking .etiquetaPagina {
+    font-size: 19px;
+    padding: 6px 20px;
+    margin-top: 8px;
+}
+
+.paginaImagen.compacta .listaRanking {
+    gap: 6px;
+}
+
+.paginaImagen.compacta .filaRanking {
+    min-height: 48px;
+    padding: 6px 14px;
+    border-radius: 11px;
+}
+
+.paginaImagen.compacta .filaRanking .medalla {
+    font-size: 20px;
+}
+
+.paginaImagen.compacta .filaRanking b {
+    min-width: 55px;
+    font-size: 18px;
+}
+
+.paginaImagen.compacta .filaRanking .nombreJugador {
+    font-size: 18px;
+}
+
+.paginaImagen.compacta .filaRanking strong {
+    min-width: 125px;
+    padding: 6px 9px;
+    font-size: 16px;
+    border-radius: 9px;
+}
+
+.finalRanking {
+    position: relative;
+    z-index: 2;
+    margin-top: 15px;
+    padding-top: 13px;
+    border-top: 2px solid #d5b34d;
+    text-align: center;
+    font-size: 17px;
+    color: var(--verde-oscuro);
+    font-weight: 900;
+}
+
+@media(max-width: 1000px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .subtitulo {
+        font-size: 13px;
+    }
+
+    .periodo {
+        font-size: 11px;
+    }
+
+    .estadisticas {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .estadistica {
+        padding: 13px;
+    }
+
+    .galeria {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+    }
+
+    .visorCaja {
+        padding: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎄 DINÁMICA JONATHAN 🎄</h1>
+
+<p class="subtitulo">
+    🎁 RANKING OFICIAL DEL GRAN POZO NAVIDEÑO 🎁
+</p>
+
+<div class="periodo">
+    ⭐ DEL 15 AL 30 DE DICIEMBRE DE 2026 ⭐
+</div>
+
+<section class="estadisticas">
+    <div class="estadistica">
+        <h2 id="cantidad">0</h2>
+        <p>👥 PARTICIPANTES</p>
+    </div>
+
+    <div class="estadistica">
+        <h2 id="lider">-</h2>
+        <p>👑 LÍDER ACTUAL</p>
+    </div>
+
+    <div class="estadistica">
+        <h2 id="puntos">0</h2>
+        <p>⭐ PUNTOS ACUMULADOS</p>
+    </div>
+</section>
+
+<div class="galeria" id="galeria"></div>
+
+<div class="visor" id="visor">
+    <div class="visorCaja">
+        <button class="cerrar" onclick="cerrarImagen()">✖</button>
+        <img id="imagenGrande" alt="Ranking Dinámica Jonathan">
+        <button class="descargar" onclick="descargarImagen()">
+            ⬇ DESCARGAR IMAGEN
+        </button>
+    </div>
+</div>
+
+<div id="zonaImagenes"></div>
+
+<script>
+/* ==========================================
+   CONFIGURACIÓN Y CLAVES V2
+========================================== */
+
+const KEY_JUGADORES = "POZITO_REGALON_2026_JUGADORES_V2";
+const KEY_RESUMEN = "POZITO_REGALON_2026_RESUMEN_V2";
+const KEY_RULETA = "POZITO_REGALON_2026_RULETA_V2";
+
+const galeria = document.getElementById("galeria");
+const zona = document.getElementById("zonaImagenes");
+
+let jugadores = [];
+let imagenActual = "";
+let imagenesGeneradas = [];
+
+/* ==========================================
+   CARGAR PARTICIPANTES
+========================================== */
+
+try {
+    jugadores = JSON.parse(
+        localStorage.getItem(KEY_JUGADORES)
+    ) || [];
+
+    if (!Array.isArray(jugadores)) {
+        jugadores = [];
+    }
+} catch (error) {
+    console.error("Error leyendo participantes:", error);
+    jugadores = [];
+}
+
+/* ==========================================
+   CALCULAR PUNTOS
+========================================== */
+
+function calcularTotal(jugador) {
+    if (
+        !jugador ||
+        !jugador.puntos ||
+        typeof jugador.puntos !== "object"
+    ) {
+        return 0;
+    }
+
+    return Object.values(jugador.puntos).reduce((total, puntos) => {
+        const valor = Number(puntos);
+
+        return total + (
+            Number.isFinite(valor) && valor > 0 ? valor : 0
+        );
+    }, 0);
+}
+
+/* ==========================================
+   PREPARAR RANKING
+========================================== */
+
+jugadores = jugadores
+    .filter(j => j && typeof j.nombre === "string")
+    .map(j => ({
+        nombre: j.nombre.trim(),
+        total: calcularTotal(j)
+    }))
+    .filter(j => j.nombre !== "")
+    .sort((a, b) => b.total - a.total);
+
+/* ==========================================
+   ESTADÍSTICAS
+========================================== */
+
+function actualizarEstadisticas() {
+    const total = jugadores.reduce(
+        (suma, jugador) => suma + jugador.total,
+        0
+    );
+
+    document.getElementById("cantidad").textContent =
+        jugadores.length;
+
+    document.getElementById("lider").textContent =
+        jugadores.length ? jugadores[0].nombre : "-";
+
+    document.getElementById("puntos").textContent = total;
+}
+
+/* ==========================================
+   SIN PARTICIPANTES
+========================================== */
+
+if (jugadores.length === 0) {
+    const mensaje = document.createElement("div");
+    mensaje.className = "sinResultados";
+
+    const titulo = document.createElement("h2");
+    titulo.textContent = "🎄 ¡TODAVÍA NO HAY PARTICIPANTES! 🎄";
+
+    const texto = document.createElement("p");
+    texto.textContent =
+        "Cuando registres participantes y sus puntajes en el sistema Dinámica Jonathan, aparecerán aquí ordenados en el ranking del Pozo Navideño.";
+
+    mensaje.append(titulo, texto);
+    galeria.appendChild(mensaje);
+
+} else {
+    actualizarEstadisticas();
+
+    if (typeof html2canvas === "undefined") {
+        galeria.textContent =
+            "No se pudo cargar el generador de imágenes. Comprueba tu conexión a internet.";
+    } else {
+        crearPaginas();
+    }
+}
+
+/* ==========================================
+   CREAR PÁGINAS:
+   PRIMERA: 10 PARTICIPANTES
+   SIGUIENTES: 20 PARTICIPANTES
+========================================== */
+
+async function crearPaginas() {
+    const paginas = [];
+
+    // Primera página: puestos 1 al 10
+    paginas.push({
+        titulo: "TOP 10",
+        datos: jugadores.slice(0, 10),
+        inicio: 1,
+        compacta: false
+    });
+
+    // Páginas siguientes: bloques de 20
+    for (let i = 10; i < jugadores.length; i += 20) {
+        const final = Math.min(i + 20, jugadores.length);
+
+        paginas.push({
+            titulo: `PUESTOS ${i + 1} AL ${final}`,
+            datos: jugadores.slice(i, i + 20),
+            inicio: i + 1,
+            compacta: true
+        });
+    }
+
+    // Generar las imágenes una por una
+    for (let i = 0; i < paginas.length; i++) {
+        await crearImagenRanking(paginas[i], i);
+    }
+}
+
+/* ==========================================
+   CREAR IMAGEN DE RANKING
+========================================== */
+
+function crearImagenRanking(pagina, index) {
+    return new Promise(resolve => {
+        const div = document.createElement("div");
+
+        div.className = "paginaImagen";
+
+        if (pagina.compacta) {
+            div.classList.add("compacta");
+        }
+
+        // Título
+        const titulo = document.createElement("div");
+        titulo.className = "tituloRanking";
+
+        const arbol = document.createElement("span");
+        arbol.className = "arbol";
+        arbol.textContent = "🎄";
+
+        const nombrePozo = document.createElement("span");
+        nombrePozo.className = "nombrePozo";
+        nombrePozo.textContent = "POZO NAVIDEÑO";
+
+        const etiqueta = document.createElement("span");
+        etiqueta.className = "etiquetaPagina";
+        etiqueta.textContent = pagina.titulo;
+
+        titulo.append(arbol, nombrePozo, etiqueta);
+
+        // Lista
+        const lista = document.createElement("div");
+        lista.className = "listaRanking";
+
+        // Pie
+        const final = document.createElement("div");
+        final.className = "finalRanking";
+        final.textContent =
+            "🎁 DINÁMICA JONATHAN • 15 AL 30 DE DICIEMBRE DE 2026 🎁";
+
+        div.append(titulo, lista, final);
+
+        // Crear filas
+        pagina.datos.forEach((jugador, i) => {
+            const puesto = pagina.inicio + i;
+
+            const fila = document.createElement("div");
+            fila.className = "filaRanking";
+
+            if (puesto === 1) fila.classList.add("oro");
+            if (puesto === 2) fila.classList.add("plata");
+            if (puesto === 3) fila.classList.add("bronce");
+
+            let icono = "🎁";
+
+            if (puesto === 1) icono = "🥇";
+            if (puesto === 2) icono = "🥈";
+            if (puesto === 3) icono = "🥉";
+
+            const informacion = document.createElement("div");
+            informacion.className = "informacion";
+
+            const medalla = document.createElement("span");
+            medalla.className = "medalla";
+            medalla.textContent = icono;
+
+            const numero = document.createElement("b");
+            numero.textContent = "#" + puesto;
+
+            const nombre = document.createElement("span");
+            nombre.className = "nombreJugador";
+            nombre.textContent = jugador.nombre;
+
+            informacion.append(medalla, numero, nombre);
+
+            const puntos = document.createElement("strong");
+            puntos.textContent = "⭐ " + jugador.total + " PUNTOS";
+
+            fila.append(informacion, puntos);
+            lista.appendChild(fila);
+        });
+
+        zona.appendChild(div);
+
+        requestAnimationFrame(() => {
+            html2canvas(div, {
+                scale: 2,
+                backgroundColor: null,
+                logging: false,
+                width: 1080,
+                height: 1350,
+                windowWidth: 1080
+            })
+            .then(canvas => {
+                const imagen = canvas.toDataURL("image/png");
+
+                imagenesGeneradas[index] = imagen;
+
+                crearTarjeta(pagina.titulo, imagen, index);
+
+                div.remove();
+                resolve();
+            })
+            .catch(error => {
+                console.error("Error generando ranking:", error);
+
+                const aviso = document.createElement("p");
+                aviso.textContent =
+                    "No se pudo generar la imagen: " + pagina.titulo;
+
+                galeria.appendChild(aviso);
+                div.remove();
+                resolve();
+            });
+        });
+    });
+}
+
+/* ==========================================
+   TARJETAS DE GALERÍA
+========================================== */
+
+function crearTarjeta(titulo, imagen, index) {
+    const tarjeta = document.createElement("div");
+    tarjeta.className = "tarjeta";
+
+    const encabezado = document.createElement("h2");
+    encabezado.textContent = "🎄 " + titulo + " 🎄";
+
+    const miniatura = document.createElement("img");
+    miniatura.className = "miniatura";
+    miniatura.src = imagen;
+    miniatura.alt = titulo;
+
+    tarjeta.append(encabezado, miniatura);
+
+    tarjeta.onclick = function() {
+        abrirImagen(imagen, index);
+    };
+
+    galeria.appendChild(tarjeta);
+}
+
+/* ==========================================
+   VISOR
+========================================== */
+
+function abrirImagen(imagen, index) {
+    imagenActual = imagen;
+
+    document.getElementById("imagenGrande").src = imagen;
+    document.getElementById("visor").classList.add("activo");
+
+    document.body.style.overflow = "hidden";
+}
+
+function cerrarImagen() {
+    document.getElementById("visor").classList.remove("activo");
+    document.body.style.overflow = "";
+}
+
+/* ==========================================
+   DESCARGAR IMAGEN
+========================================== */
+
+function descargarImagen() {
+    if (!imagenActual) return;
+
+    const enlace = document.createElement("a");
+
+    enlace.href = imagenActual;
+    enlace.download =
+        "Dinamica_Jonathan_Pozo_Navideno_Ranking.png";
+
+    document.body.appendChild(enlace);
+    enlace.click();
+    enlace.remove();
+}
+
+/* ==========================================
+   CERRAR CON ESC
+========================================== */
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        cerrarImagen();
+    }
+});
+
+/* ==========================================
+   CERRAR AL HACER CLIC FUERA
+========================================== */
+
+document.getElementById("visor").addEventListener(
+    "click",
+    function(event) {
+        if (event.target === this) {
+            cerrarImagen();
+        }
+    }
+);
+</script>
+
+</body>
+</html>

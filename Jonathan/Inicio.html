@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<link rel="icon" type="image/jpeg" href="images.jpg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#a00020">
+    <meta name="description" content="Dinámica Jonathan - Ranking y sistema de puntajes navideño 2026">
+
+    <title>🎄 Dinámica Jonathan 2026</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="fondo"></div>
+
+<div class="luces-navidad">
+    ✨ 🔴 🟡 🟢 🔴 🟡 🟢 🔴 🟡 🟢 ✨
+</div>
+
+<header class="header">
+
+    <div class="decoracion-superior">
+        🎄 🎁 ❄️ 🎅 ❄️ 🎁 🎄
+    </div>
+
+    <div class="tituloBox">
+
+        <img
+            src="imagen.jpeg"
+            class="logo"
+            alt="Logo Dinámica Jonathan"
+        >
+
+        <div class="tituloTexto">
+
+            <div class="etiqueta-navidad">
+                🎅 EDICIÓN ESPECIAL NAVIDEÑA 2026 🎅
+            </div>
+
+            <h1>
+                🎄 DINÁMICA JONATHAN 🎄
+            </h1>
+
+            <p>
+                🎁 Sistema de Puntajes y Gran Ranking ⭐
+            </p>
+
+            <span>
+                📅 DEL 15 AL 30 DE DICIEMBRE DE 2026
+            </span>
+
+            <div class="mensaje-navidad">
+                ✨ ¡La magia de la Navidad premia a los mejores! ✨
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="fechaHora">
+
+        <div id="fechaActual">
+            📅 Cargando fecha...
+        </div>
+
+        <div id="horaActual">
+            🕒 Cargando hora...
+        </div>
+
+    </div>
+
+</header>
+
+
+<section class="estadisticas">
+
+    <div class="card">
+        <div class="icono">🎅</div>
+        <div>
+            <h2 id="cantidadJugadores">0</h2>
+            <p>Participantes</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="icono">👑</div>
+        <div>
+            <h2 id="liderActual">-</h2>
+            <p>Líder de la dinámica</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="icono">⭐</div>
+        <div>
+            <h2 id="puntosTotales">0</h2>
+            <p>Puntos acumulados</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="icono">🏆</div>
+        <div>
+            <h2 id="promedioPuntos">0</h2>
+            <p>Promedio de puntos</p>
+        </div>
+    </div>
+
+</section>
+
+
+<section class="botones">
+
+    <button class="btn verde" onclick="agregarJugador()">
+        ➕ Agregar Participante
+    </button>
+
+    <button class="btn azul" onclick="mostrarResumen()">
+        📋 Ver Resumen
+    </button>
+
+    <button class="btn naranja" onclick="irRuleta()">
+        🎡 Ruleta Regalona
+    </button>
+
+    <button class="btn rojo" onclick="vaciarTodo()">
+        🗑 Vaciar Todo
+    </button>
+
+    <button class="btn morado" onclick="activarJuly()">
+        🎤 JULY
+    </button>
+
+    <button class="btn negro" onclick="modoOscuro()">
+        🌙 Modo Oscuro
+    </button>
+
+    <button class="btn dorado" onclick="guardarRespaldo()">
+        💾 Guardar Respaldo
+    </button>
+
+    <button class="btn turquesa" onclick="restaurarRespaldo()">
+        📂 Restaurar Datos
+    </button>
+
+</section>
+
+
+<section class="panel">
+
+    <div class="busqueda">
+
+        <input
+            id="buscador"
+            type="text"
+            placeholder="🔍 Buscar participante..."
+            oninput="renderTabla()"
+        >
+
+        <select id="orden" onchange="renderTabla()">
+
+            <option value="puntaje">
+                🏆 Mayor Puntaje
+            </option>
+
+            <option value="az">
+                🔤 Orden A - Z
+            </option>
+
+            <option value="za">
+                🔤 Orden Z - A
+            </option>
+
+        </select>
+
+    </div>
+
+</section>
+
+
+<section class="ranking">
+
+    <div class="titulo-seccion">
+        <span>🎁</span>
+        <h2>GRAN RANKING NAVIDEÑO</h2>
+        <span>🏆</span>
+    </div>
+
+    <p class="subtitulo-seccion">
+        Los participantes que lideran la Dinámica Jonathan
+    </p>
+
+    <div id="podio"></div>
+
+</section>
+
+
+<section class="tablaBox">
+
+    <div class="tablaTitulo">
+
+        <div class="adorno-tabla">🎄 🎅 🎁 🎄</div>
+
+        <h2>⭐ TABLA DE PUNTAJES ⭐</h2>
+
+        <p>
+            DINÁMICA JONATHAN · NAVIDAD 2026
+        </p>
+
+    </div>
+
+    <div class="tablaScroll">
+
+        <table>
+
+            <thead>
+
+                <tr id="encabezado">
+                    <th>PARTICIPANTE</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="tbody"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <div class="footer-decoracion">
+        🎄 🎁 ❄️ 🎅 ❄️ 🎁 🎄
+    </div>
+
+    <h2>DINÁMICA JONATHAN</h2>
+
+    <p>🎅 Sistema Inteligente de Competencia Navideña</p>
+
+    <p>📅 Del 15 al 30 de diciembre de 2026</p>
+
+    <p>🏆 ¡Que gane el más regalón! 🎁</p>
+
+    <div class="footer-final">
+        ✨ ¡FELIZ NAVIDAD Y MUCHA SUERTE! ✨
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
